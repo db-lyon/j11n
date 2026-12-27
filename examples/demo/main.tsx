@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { createRegister } from "j11n";
-import { createReact } from "j11n/react";
+import { createRegister } from "@db-lyon/j11n";
+import { createReact } from "@db-lyon/j11n/react";
 import definition, { examples, keys, type Example } from "./explain.ts";
 import { Illustration } from "./illustration.tsx";
 

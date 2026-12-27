@@ -1,4 +1,4 @@
-import { defineRegister } from "j11n";
+import { defineRegister } from "@db-lyon/j11n";
 
 const orders = {
   kind: "model",

@@ -1,5 +1,5 @@
 {
-  "name": "j11n",
+  "name": "@db-lyon/j11n",
   "version": "0.1.0",
   "description": "i18n for jargon",
   "type": "module",

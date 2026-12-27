@@ -11,13 +11,13 @@ j11n is a TypeScript library for choosing wording by technical level. Write a me
 Use Node 22.18 or later and an ESM project.
 
 ```sh
-npm install j11n
+npm install @db-lyon/j11n
 ```
 
 To run the demo from a checkout, use `npm ci` followed by `npm run example`.
 
 ```ts
-import { createRegister, defineRegister } from "j11n"
+import { createRegister, defineRegister } from "@db-lyon/j11n"
 
 const definition = defineRegister({
   locale: "en",
@@ -59,7 +59,7 @@ Pass `{ timeZone: "UTC", onIssue: console.warn }` as the second argument to `cre
 Install React 18 or later. Create the bindings once, outside your components.
 
 ```tsx
-import { createReact } from "j11n/react"
+import { createReact } from "@db-lyon/j11n/react"
 
 const { RegisterProvider, Message, useVoice, useLevelPicker } = createReact(register)
 const view = (
@@ -84,7 +84,7 @@ Append the instructions to the system prompt. Check generated prose before displ
 
 Run `npm run example` and request the root with `Accept: text/markdown` or open `./agent.md` on the running site. Each Markdown response lists relative GET paths for the other levels. The same guide is available at `./llms.txt`.
 
-For your own site, define an `agent` level and call `agentPages(register, voice => voice.t(...))` from `j11n`. Write the returned filename and Markdown pairs to the same directory. Only include content the requesting reader may access. The [demo server](https://github.com/db-lyon/j11n/blob/main/examples/demo/vite.config.ts) shows content negotiation and the fallback for static hosting.
+For your own site, define an `agent` level and call `agentPages(register, voice => voice.t(...))` from `@db-lyon/j11n`. Write the returned filename and Markdown pairs to the same directory. Only include content the requesting reader may access. The [demo server](https://github.com/db-lyon/j11n/blob/main/examples/demo/vite.config.ts) shows content negotiation and the fallback for static hosting.
 
 ## CLI
 
@@ -98,7 +98,7 @@ npx j11n extract register.ts > en.json
 npx j11n lint register.ts --messages es.json --locale es --json
 ```
 
-Coverage counts explicit, inherited and missing messages per level. Missing variants include the nearest text and writing rules. To check a register in tests, import `lint` from `j11n/lint`. Errors make the CLI exit with status 1.
+Coverage counts explicit, inherited and missing messages per level. Missing variants include the nearest text and writing rules. To check a register in tests, import `lint` from `@db-lyon/j11n/lint`. Errors make the CLI exit with status 1.
 
 | Errors | What to fix |
 | --- | --- |

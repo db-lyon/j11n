@@ -1,4 +1,4 @@
-import { agentPages, createRegister, defineRegister } from "j11n";
+import { agentPages, createRegister, defineRegister } from "@db-lyon/j11n";
 import definition, { examples, keys } from "./explain.ts";
 
 const { upload, login, explain } = definition.messages;
