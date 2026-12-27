@@ -2,11 +2,19 @@
 
 **i18n for jargon.** The name shortens “jargonization” to its first letter, eleven middle letters and last letter.
 
-A failed update might leave “your orders report” out of date. An engineer investigating the same incident needs the model names, the job and the exact error. With j11n, you write the message at each technical level and reuse those choices in UI text, React and chat prompts. The app controls access independently.
+j11n is a TypeScript library for choosing wording by technical level. Write a message once per level and reuse it in UI text, React and chat prompts. The app controls access independently.
+
+![The slider changes a photo upload error from advice to save a smaller copy, through JPEG compression tips, to the HTTP 413 response and exact byte limit.](https://raw.githubusercontent.com/db-lyon/j11n/main/docs/demo.gif)
 
 ## Quick start
 
-Use Node 22.18 or later. From a checkout, run `npm ci` and `npm run example` to try the slider. To use the ESM package in another project, run `npm pack` here and install the resulting tarball there with `npm install /path/to/j11n-0.1.0.tgz`.
+Use Node 22.18 or later and an ESM project.
+
+```sh
+npm install j11n
+```
+
+To run the demo from a checkout, use `npm ci` followed by `npm run example`.
 
 ```ts
 import { createRegister, defineRegister } from "j11n"
