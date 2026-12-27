@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.tgz
+/demo/
+/j11n-prompt.md

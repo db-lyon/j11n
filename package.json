@@ -1,0 +1,67 @@
+{
+  "name": "j11n",
+  "version": "0.1.0",
+  "description": "i18n for jargon",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./react": "./dist/react.js",
+    "./lint": "./dist/lint.js"
+  },
+  "bin": {
+    "j11n": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "DECISIONS.md",
+    "demo"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "lint:example": "npm run build && node dist/cli.js lint examples/demo/register.ts",
+    "example": "npm run build && vite examples/demo",
+    "prepack": "npm run build:demo",
+    "build:demo": "npm run build && vite build examples/demo",
+    "test:browser": "npm run build:demo && node tests/browser.mjs",
+    "pretypecheck": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "intl-messageformat": "^13.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "fast-check": "^5.0.1",
+    "i18next": "^27.2.16",
+    "jsdom": "^31.3.0",
+    "next-intl": "^4.17.4",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-intl": "^13.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "repository": "github:db-lyon/j11n"
+}

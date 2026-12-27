@@ -1,0 +1,169 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f5fa;
+  font:
+    16px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #191f37;
+}
+main {
+  width: min(740px, 94%);
+  margin: 0 auto;
+  padding: 36px 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: #3949db;
+}
+strong {
+  font:
+    700 24px Consolas,
+    monospace;
+  letter-spacing: -1px;
+  color: #161a31;
+}
+header span {
+  color: #535e77;
+  border-left: 1px solid #bfc6d7;
+  padding-left: 14px;
+  margin-left: 4px;
+  font-size: 14px;
+}
+section {
+  background: white;
+  padding: clamp(16px, 4vw, 36px);
+  border: 1px solid #dee2ef;
+  border-radius: 22px;
+  box-shadow: 0 6px 24px #14183b08;
+}
+h1,
+h2,
+p,
+blockquote,
+pre {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 18px;
+}
+p {
+  color: #505974;
+  margin-top: 6px;
+}
+.scale {
+  margin: 30px 0 28px;
+}
+input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 36px;
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+input:focus-visible {
+  outline: 3px solid #3949db;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #3949db;
+  border: 4px solid white;
+  box-shadow:
+    0 0 0 2px #3949db,
+    0 3px 8px #20247c40;
+}
+input::-moz-range-thumb {
+  background: #3949db;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px #3949db;
+}
+.labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: clamp(12px, 2vw, 14px);
+  color: #545d78;
+  margin-top: 6px;
+  text-align: center;
+}
+.labels span:first-child {
+  text-align: left;
+}
+.labels span:last-child {
+  text-align: right;
+}
+.labels span:nth-child(2) {
+  transform: translateX(-14%);
+}
+.labels span:nth-child(3) {
+  transform: translateX(14%);
+}
+.selected,
+article h2 {
+  color: #303fc6;
+  font-weight: 650;
+}
+article {
+  background: #eff1ff;
+  border-radius: 14px;
+  padding: clamp(16px, 3vw, 24px);
+}
+article p {
+  margin: 2px 0 17px;
+  font-size: 14px;
+}
+blockquote {
+  border-top: 1px solid #ced4f4;
+  padding-top: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+aside {
+  margin: 30px 0;
+}
+pre {
+  margin-top: 12px;
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 26px);
+  background: #1b2037;
+  color: #e2e5ff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.6 Consolas,
+    monospace;
+}
+@media (max-width: 520px) {
+  main {
+    padding-top: 20px;
+  }
+  .labels span:nth-child(n) {
+    transform: none;
+    padding: 0 3px;
+  }
+  .labels {
+    gap: 4px;
+  }
+  .labels span:nth-child(2) {
+    max-width: 65px;
+  }
+}
