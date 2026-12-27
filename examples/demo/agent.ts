@@ -1,29 +1,36 @@
 import { agentPages, createRegister, defineRegister } from "j11n";
-import definition from "./explain.ts";
+import definition, { examples, keys } from "./explain.ts";
 
+const { upload, login, explain } = definition.messages;
 export const site = defineRegister({
-  locale: definition.locale,
-  kinds: definition.kinds,
-  terms: definition.terms,
+  ...definition,
+  jargon: {},
   levels: [
     ...definition.levels,
     {
       id: "agent",
       label: "Agent",
-      description: "How to retrieve and present a level-specific explanation.",
-      style: ["Use the reader’s requested level. Preserve the facts across levels."],
+      description: "How to present these sample messages to a reader.",
+      style: ["Use the requested level and preserve the facts."],
       identifiers: true,
     },
   ],
   messages: {
     explain: {
       text: {
-        ...definition.messages.explain.text,
+        ...explain.text,
         agent:
-          'j11n is a TypeScript library that selects authored message variants by technical level. This page uses the key "explain". For missing noncritical variants, j11n searches progressively simpler levels. The selected voice also generates system prompt guidance.\n\nWhen a reader requests a different level, fetch the corresponding Markdown file below and use its explanation.',
+          "j11n is a TypeScript library that selects authored wording by technical level. These are fictional examples. Fetch the reader’s preferred version using the links below.",
       },
     },
+    upload,
+    login,
   },
 });
 
-export const pages = agentPages(createRegister(site), (voice) => voice.t("explain"));
+export const pages = agentPages(createRegister(site), (voice) =>
+  [...keys]
+    .reverse()
+    .map((key) => "## " + examples[key] + "\n\n" + voice.t(key))
+    .join("\n\n"),
+);

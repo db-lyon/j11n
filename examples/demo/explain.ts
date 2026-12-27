@@ -1,48 +1,66 @@
 import { defineRegister } from "j11n";
 
+export const examples = {
+  upload: "Photo upload",
+  login: "Sign-in",
+  explain: "How j11n works",
+};
+export type Example = keyof typeof examples;
+export const keys = Object.keys(examples) as Example[];
+
 export default defineRegister({
   locale: "en",
   levels: [
     {
       id: "plain",
-      label: "Not technical",
-      description: "Everyday words and a familiar example.",
-      style: ["Explain what the reader sees. Use the slider as an example."],
-    },
-    {
-      id: "data",
-      label: "Good with data",
-      description: "A table with one column per level.",
-      style: ["Explain how the app picks a value from a row."],
+      label: "Not so technical",
+      description: "Explain what happened in everyday words.",
+      style: ["Give one practical next step. Leave out error codes."],
     },
     {
       id: "technical",
-      label: "Technical",
-      description: "Message keys and fallback rules.",
-      identifiers: true,
-      style: ["Name the message key and explain the lookup order."],
+      label: "Some technical detail",
+      description: "Help the reader diagnose the problem.",
+      style: ["Include relevant limits, names and settings."],
     },
     {
       id: "engineer",
-      label: "Data engineer",
-      description: "The TypeScript calls behind this page.",
+      label: "Very technical",
+      description: "Give an engineer the details needed to reproduce the issue.",
+      style: ["Include exact identifiers, protocol details and error codes when available."],
       identifiers: true,
-      style: ["Show the exact API calls and describe their return values."],
     },
   ],
   kinds: {},
   terms: {},
   messages: {
+    upload: {
+      text: {
+        plain: "Your photo is too big to upload. Save a smaller copy under 5 MB and try again.",
+        technical:
+          "The photo is 8 MB. The upload limit is 5 MB. Lower the JPEG quality until the file is under 5 MB, then upload it again.",
+        engineer:
+          "POST /photos returned HTTP 413 (Content Too Large). The JPEG was 8,000,000 bytes. Re-encode it below 5,000,000 bytes and retry the request.",
+      },
+    },
+    login: {
+      text: {
+        plain:
+          "Your sign-in link expired, so you’re still signed out. Request a new link and open it within 15 minutes.",
+        technical:
+          "The sign-in link was 18 minutes old when you opened it. Links expire after 15 minutes. Request a new one and use the latest email to sign in.",
+        engineer:
+          "GET /auth/verify returned HTTP 401 (token_expired). The token was 1,080 seconds old and its lifetime is 900 seconds. Request a fresh link and redeem it before expiry.",
+      },
+    },
     explain: {
       text: {
         plain:
-          "j11n helps an app explain the same thing in different words. Someone wrote four versions of this paragraph. When you move the slider, j11n picks the one that fits you. If that version is missing, it looks for a simpler one.",
-        data:
-          "Think of j11n as a table. Each row holds one message, and the columns go from everyday language to technical detail. Moving the slider selects a column in this row. If the cell is empty, j11n looks left for the nearest simpler version.",
+          "Someone wrote three versions of this paragraph. Choose a level and j11n picks the matching version. If a version is missing, it looks for a simpler one.",
         technical:
-          "j11n selects a message by technical level, much like a translation library selects one by language. This paragraph has a single key, “explain”. At this slider position, j11n checks the technical version first, then falls back to data and finally plain.",
+          "j11n chooses wording by technical level, much like a translation library chooses text by language. All three versions share the key “explain”. If the middle version is missing, you get the simplest one.",
         engineer:
-          'j11n is a TypeScript library for level-specific messages. Here, register.at("engineer").t("explain") returns this paragraph. If the engineer template is absent, lookup proceeds through technical, data and plain. Calling prompt() on the same voice generates writing rules for a chat assistant.',
+          'In TypeScript, register.at("engineer").t("explain") resolves this message. If the engineer template is missing, j11n checks technical, then plain. The same voice generates a system prompt with prompt().',
       },
     },
   },

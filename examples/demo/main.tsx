@@ -2,78 +2,85 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createRegister } from "j11n";
 import { createReact } from "j11n/react";
-import definition from "./explain.ts";
+import definition, { examples, keys, type Example } from "./explain.ts";
+import { Illustration } from "./illustration.tsx";
 
 const register = createRegister(definition);
 const { RegisterProvider, useVoice, useLevelPicker } = createReact(register);
 type Level = (typeof definition.levels)[number]["id"];
 
 function Preview({ onChange }: { onChange: (id: Level) => void }) {
+  const [example, select] = useState<Example>("upload");
   const voice = useVoice();
   const { levels, inputProps } = useLevelPicker({
     value: voice.level,
     onChange,
-    sample: (v) => v.t("explain"),
+    sample: (v) => v.t(example),
   });
   const active = levels[inputProps.value]!;
   return (
     <main>
       <header>
-        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34">
-          <rect width="34" height="34" rx="10" fill="currentColor" />
-          <path
-            d="M8 17h3l2-6 4 13 4-16 2 9h3"
-            fill="none"
-            stroke="white"
-            strokeWidth="2.3"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-          />
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#5342df" />
+          <path d="M8 12h18M8 22h18" stroke="white" strokeWidth="2" strokeLinecap="round" />
+          <g fill="#ffdb71" stroke="#5342df" strokeWidth="1.6">
+            <circle cx="14" cy="12" r="4.4" />
+            <circle cx="21" cy="22" r="4.4" />
+          </g>
         </svg>
         <strong>j11n</strong>
         <span>i18n for jargon</span>
+        <a href="https://github.com/db-lyon/j11n">GitHub ↗</a>
       </header>
+      <h1>How technical should it sound?</h1>
+      <p>j11n lets you write one message at different levels of detail. Try the slider.</p>
       <section>
-        <h1>
-          <label htmlFor="level">What is j11n?</label>
-        </h1>
-        <p>Move the slider to read the same explanation at a different technical level.</p>
-        <div className="scale">
-          <input
-            id="level"
-            aria-label="Technical level"
-            {...inputProps}
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, #3949db " +
-                (inputProps.value / 3) * 100 +
-                "%, #d5d9eb 0)",
-            }}
-          />
-          <div className="labels" aria-hidden="true">
-            {levels.map((l) => (
-              <span key={l.id} className={l === active ? "selected" : ""}>
-                {l.label}
+        <div role="group" aria-label="Example">
+          {keys.map((key) => (
+            <button key={key} aria-pressed={key === example} onClick={() => select(key)}>
+              {examples[key]}
+            </button>
+          ))}
+        </div>
+        <article>
+          <Illustration example={example} />
+          <div className="variants">
+            {levels.map((level) => (
+              <span aria-hidden="true" key={level.id}>
+                {level.sample}
               </span>
             ))}
+            <blockquote aria-live="polite" aria-atomic="true">
+              {active.sample}
+            </blockquote>
           </div>
-        </div>
-        <article aria-live="polite" aria-atomic="true">
-          <h2>{active.label}</h2>
-          <p>{active.description}</p>
-          <blockquote>{active.sample}</blockquote>
         </article>
+        <div className="scale">
+          <div className="track" aria-hidden="true">
+            <div style={{ width: (100 * inputProps.value) / inputProps.max + "%" }} />
+            {levels.map((l, i) => (
+              <i className={i <= inputProps.value ? "filled" : ""} key={l.id} />
+            ))}
+          </div>
+          <input aria-label="Technical level" {...inputProps} />
+        </div>
+        <div className="labels" aria-hidden="true">
+          <span>{levels[0]!.label}</span>
+          <span>{levels.at(-1)!.label}</span>
+        </div>
       </section>
-      <aside>
-        <h2>System prompt</h2>
-        <pre>{voice.prompt({ examples: ["explain"] })}</pre>
-      </aside>
+      <details>
+        <summary>View the system prompt</summary>
+        <pre>{voice.prompt({ examples: [example] })}</pre>
+      </details>
       <footer>
-        <a href="./agent.md">Agent view and other levels</a>
+        <a href="./agent.md">Agent view ↗</a>
       </footer>
     </main>
   );
 }
+
 function App() {
   const [level, setLevel] = useState<Level>("plain");
   return (

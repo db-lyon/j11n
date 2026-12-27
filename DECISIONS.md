@@ -1,8 +1,8 @@
 # Implementation decisions
 
-- The four slider stops represent human readers. The site extends the example with an explicit fifth level, `agent`. Apps choose whether to define it.
+- The three slider stops represent human readers. The site extends the example with an explicit fourth level, `agent`. Apps choose whether to define it.
 - The demo server selects Markdown for an explicit Markdown request or a recognized agent user agent. It varies caches by both headers. Static hosts can serve the built `demo/` directory unchanged. The initial HTML includes the agent text in a no-script block, an alternate link and a visible link after hydration. Static files alone cannot negotiate HTTP headers.
-- The public demo explains j11n. The data incident remains a separate reference example for tests. Level selection grants no permissions. Expose an agent page only to readers authorized for its contents.
+- The demo uses three levels for everyday language, practical troubleshooting and implementation details. The data incident remains a separate reference example for tests. Level selection grants no permissions. Expose an agent page only to readers authorized for its contents.
 - A translated message uses its own locale for ICU and list conjunctions. Term forms follow the language of their lookup. An empty lookup or a thrown source error falls through. The host supplies the time zone when dates must agree across machines.
 - Runtime term entries replace entire static entries. Pass runtime references as objects so TypeScript can check the kind. Identical names retain the first kind and every original ID.
 - The checker adds supplied IDs to known IDs. The prompt restricts its table to the supplied terms. The fixed prompt rules remain in English. The host can specify a reply language separately.

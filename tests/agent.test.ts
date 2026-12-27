@@ -8,7 +8,7 @@ it("serves one explicit agent view and links every representation", () => {
   expect(pages["llms.txt"]).toEqual(pages["agent.md"]);
   expect(pages["agent.md"]).toContain("j11n is a TypeScript library");
   for (const { id } of site.levels) expect(pages["agent.md"]).toContain("GET ./" + id + ".md");
-  expect(pages["plain.md"]).toContain("slider");
+  expect(pages["plain.md"]).toContain("Choose a level");
   expect(() => agentPages(createRegister(demo), () => "")).toThrow(/agent level/);
 });
 it("recovers from lookup failures and ignores aliases identical to hidden IDs", () => {
