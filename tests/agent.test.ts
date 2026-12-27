@@ -6,9 +6,9 @@ import demo from "../examples/demo/register.ts";
 it("serves one explicit agent view and links every representation", () => {
   expect(lint(site)).toEqual([]);
   expect(pages["llms.txt"]).toEqual(pages["agent.md"]);
-  expect(pages["agent.md"]).toContain("401 Unauthorized");
+  expect(pages["agent.md"]).toContain("j11n is a TypeScript library");
   for (const { id } of site.levels) expect(pages["agent.md"]).toContain("GET ./" + id + ".md");
-  expect(pages["plain.md"]).not.toContain("fct_orders");
+  expect(pages["plain.md"]).toContain("slider");
   expect(() => agentPages(createRegister(demo), () => "")).toThrow(/agent level/);
 });
 it("recovers from lookup failures and ignores aliases identical to hidden IDs", () => {

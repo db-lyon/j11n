@@ -26,7 +26,7 @@
     "typecheck": "tsc",
     "pretest": "npm run build",
     "test": "vitest run",
-    "lint:example": "npm run build && node dist/cli.js lint examples/demo/register.ts",
+    "lint:example": "npm run build && node dist/cli.js lint examples/demo/register.ts && node dist/cli.js lint examples/demo/explain.ts",
     "example": "npm run build && vite examples/demo",
     "prepack": "npm run build:demo",
     "build:demo": "npm run build && vite build examples/demo",

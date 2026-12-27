@@ -26,13 +26,18 @@ try {
   await page.goto(url);
   const slider = page.getByRole("slider");
   await slider.focus({ timeout: 5000 });
+  const variants = new Set();
   for (const level of ["Not technical", "Good with data", "Technical", "Data engineer"]) {
     assert.equal(await slider.getAttribute("aria-valuetext"), level);
     assert.ok((await page.locator("pre").textContent()).includes("## " + level));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360);
+    const text = await page.locator("blockquote").innerText();
+    assert.ok(text.includes("j11n"));
+    assert.ok((await get(["plain", "data", "technical", "engineer"][variants.size] + ".md")).includes(text));
+    variants.add(text);
     await slider.press("ArrowRight");
   }
-  assert.match(await page.locator("blockquote").innerText(), /401 Unauthorized/);
+  assert.equal(variants.size, 4);
   await page.screenshot({ path: join(tmpdir(), "j11n-mobile.png") });
   await slider.press("Home");
   await page.setViewportSize({ width: 1080, height: 920 });

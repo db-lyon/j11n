@@ -2,18 +2,18 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createRegister } from "j11n";
 import { createReact } from "j11n/react";
-import definition from "./register.ts";
+import definition from "./explain.ts";
 
-const register = createRegister(definition, { timeZone: "UTC" });
+const register = createRegister(definition);
 const { RegisterProvider, useVoice, useLevelPicker } = createReact(register);
 type Level = (typeof definition.levels)[number]["id"];
-import { vars } from "./sample.ts";
+
 function Preview({ onChange }: { onChange: (id: Level) => void }) {
   const voice = useVoice();
   const { levels, inputProps } = useLevelPicker({
     value: voice.level,
     onChange,
-    sample: (v) => v.t("load.failed", vars),
+    sample: (v) => v.t("explain"),
   });
   const active = levels[inputProps.value]!;
   return (
@@ -35,12 +35,13 @@ function Preview({ onChange }: { onChange: (id: Level) => void }) {
       </header>
       <section>
         <h1>
-          <label htmlFor="level">Technical level</label>
+          <label htmlFor="level">What is j11n?</label>
         </h1>
-        <p>Your choice changes the wording in chat. You keep the same access and controls.</p>
+        <p>Move the slider to read the same explanation at a different technical level.</p>
         <div className="scale">
           <input
             id="level"
+            aria-label="Technical level"
             {...inputProps}
             style={{
               backgroundImage:
@@ -65,7 +66,7 @@ function Preview({ onChange }: { onChange: (id: Level) => void }) {
       </section>
       <aside>
         <h2>System prompt</h2>
-        <pre>{voice.prompt({ examples: ["load.failed"] })}</pre>
+        <pre>{voice.prompt({ examples: ["explain"] })}</pre>
       </aside>
       <footer>
         <a href="./agent.md">Agent view and other levels</a>

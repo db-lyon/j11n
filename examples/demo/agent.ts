@@ -1,37 +1,29 @@
 import { agentPages, createRegister, defineRegister } from "j11n";
-import definition from "./register.ts";
-import { vars } from "./sample.ts";
+import definition from "./explain.ts";
 
-const failure = definition.messages["load.failed"];
 export const site = defineRegister({
-  ...definition,
-  jargon: Object.fromEntries(
-    Object.entries(definition.jargon ?? {}).map(([key, { from, instead }]) => [
-      key,
-      { from, instead },
-    ]),
-  ),
+  locale: definition.locale,
+  kinds: definition.kinds,
+  terms: definition.terms,
   levels: [
     ...definition.levels,
     {
       id: "agent",
       label: "Agent",
-      description: "Incident details for automated readers.",
-      style: ["Preserve exact identifiers and error text."],
+      description: "How to retrieve and present a level-specific explanation.",
+      style: ["Use the reader’s requested level. Preserve the facts across levels."],
       identifiers: true,
     },
   ],
   messages: {
-    "load.failed": {
-      ...failure,
+    explain: {
       text: {
-        ...failure.text,
+        ...definition.messages.explain.text,
         agent:
-          "{source} job {job} has failed since {since, date, ::EEEE} with “{error}”. Affected models ({affected_count}) are stale.\n\n{affected}\n\nRotate the key, rerun the load, then rebuild the affected models.",
+          'j11n is a TypeScript library that selects authored message variants by technical level. This page uses the key "explain". For missing noncritical variants, j11n searches progressively simpler levels. The selected voice also generates system prompt guidance.\n\nWhen a reader requests a different level, fetch the corresponding Markdown file below and use its explanation.',
       },
     },
   },
 });
-export const pages = agentPages(createRegister(site, { timeZone: "UTC" }), (voice) =>
-  voice.t("load.failed", vars),
-);
+
+export const pages = agentPages(createRegister(site), (voice) => voice.t("explain"));
